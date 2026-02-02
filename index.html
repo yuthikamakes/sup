@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>bol bol😏</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #1a0000, #000000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Question box */
+.container {
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #b30000;
+  padding: 70px 60px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 0 45px rgba(255, 0, 0, 0.4);
+  width: 420px;
+}
+
+h1 {
+  color: #ff1a1a;
+  font-size: 28px;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+  height: 180px;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#yes {
+  background: #b30000;
+  color: white;
+}
+
+#no {
+  background: #1a0000;
+  color: #ff4d4d;
+  position: absolute;
+  border: 1px solid #ff4d4d;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #b30000;
+  font-size: 18px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(110vh) scale(1);
+  }
+  to {
+    transform: translateY(-10vh) scale(1.6);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Do you love me more than Virat Kohli?</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">YES</button>
+    <button id="no">NO</button>
+  </div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+const box = document.querySelector(".buttons");
+
+/* Make NO literally impossible */
+function moveNo() {
+  const maxX = box.clientWidth - no.offsetWidth;
+  const maxY = box.clientHeight - no.offsetHeight;
+
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = Math.random() * maxY + "px";
+}
+
+/* Move constantly */
+setInterval(moveNo, 120);
+
+/* Extra panic when finger gets close */
+no.addEventListener("touchstart", moveNo);
+no.addEventListener("mouseover", moveNo);
+
+function yesClicked() {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:black;
+      font-family:Inter, sans-serif;
+    ">
+      <h1 style="
+        color:#ff1a1a;
+        font-size:32px;
+        text-align:center;
+        letter-spacing:1px;
+      ">
+        correct answer🪩🕺🌙🔫💋
+      </h1>
+    </div>
+  `;
+}
+
+/* Red hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
